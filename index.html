@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <meta name="theme-color" content="#080808"/>
+  <title>Madre Paloma Poker</title>
+  <link rel="manifest" href="manifest.webmanifest"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="monogram">MP</div>
+      <div><h1>Madre Paloma</h1><p>Poker Manager</p></div>
+    </div>
+    <button id="installBtn" class="ghost hidden">Install</button>
+  </header>
+
+  <main id="app">
+    <section id="homeView" class="view active">
+      <div class="hero card">
+        <span class="eyebrow">PRIVATE TABLE MANAGEMENT</span>
+        <h2>Run the game. Track every riyal.</h2>
+        <p>Buy-ins, cash payments, player requests, cash-outs and settlements.</p>
+      </div>
+      <div class="grid menu-grid">
+        <button class="menu-card" data-view="newGameView"><b>＋</b><span>New Game</span></button>
+        <button class="menu-card" data-view="playersView"><b>♠</b><span>Players</span></button>
+        <button class="menu-card" data-view="historyView"><b>◷</b><span>History</span></button>
+        <button class="menu-card" data-view="statsView"><b>↗</b><span>Statistics</span></button>
+      </div>
+      <div id="liveGameShortcut"></div>
+    </section>
+
+    <section id="playersView" class="view">
+      <div class="section-head"><button class="back">‹</button><div><h2>Players</h2><p>Permanent profiles and private links</p></div><button id="addPlayerBtn" class="primary small">Add</button></div>
+      <input id="playerSearch" class="input" placeholder="Search players"/>
+      <div id="playersList" class="stack"></div>
+    </section>
+
+    <section id="newGameView" class="view">
+      <div class="section-head"><button class="back">‹</button><div><h2>New Game</h2><p>Name the session and select players</p></div></div>
+      <div class="card form-card">
+        <label>Game name<input id="gameName" class="input" placeholder="Umm Al Hamam, Diriyah..."/></label>
+        <label>Location<input id="gameLocation" class="input" placeholder="Optional"/></label>
+        <label>Notes<textarea id="gameNotes" class="input" rows="3" placeholder="Optional notes"></textarea></label>
+      </div>
+      <h3 class="subhead">Select players</h3>
+      <div id="selectPlayersList" class="stack"></div>
+      <button id="startGameBtn" class="primary wide">Start Game</button>
+    </section>
+
+    <section id="liveGameView" class="view">
+      <div class="section-head"><button class="back home-back">‹</button><div><h2 id="liveGameTitle">Live Game</h2><p id="liveGameMeta"></p></div><button id="finishGameBtn" class="danger small">Finish</button></div>
+      <div id="requestBanner"></div>
+      <div class="summary-grid">
+        <div class="metric"><span>Total Chips</span><b id="totalChips">0</b></div>
+        <div class="metric"><span>Minus</span><b id="totalMinus">0</b></div>
+        <div class="metric"><span>Cash Paid</span><b id="totalCash">0</b></div>
+      </div>
+      <div id="livePlayersList" class="stack"></div>
+    </section>
+
+    <section id="historyView" class="view">
+      <div class="section-head"><button class="back">‹</button><div><h2>History</h2><p>Finished games</p></div></div>
+      <input id="historySearch" class="input" placeholder="Search by game, location or player"/>
+      <div id="historyList" class="stack"></div>
+    </section>
+
+    <section id="statsView" class="view">
+      <div class="section-head"><button class="back">‹</button><div><h2>Statistics</h2><p>Lifetime performance</p></div></div>
+      <div id="statsList" class="stack"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden"><div class="modal-box" id="modalBox"></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

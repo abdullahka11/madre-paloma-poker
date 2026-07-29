@@ -1,0 +1,1 @@
+const C='mp-v4-1';const A=['./','./index.html','./player.html','./styles.css','./app.js','./player.js','./config.js','./manifest.webmanifest'];self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A))));self.addEventListener('fetch',e=>e.respondWith(fetch(e.request).catch(()=>caches.match(e.request))));
